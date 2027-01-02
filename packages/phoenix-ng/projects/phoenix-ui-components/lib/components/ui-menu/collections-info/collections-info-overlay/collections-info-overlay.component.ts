@@ -185,10 +185,18 @@ export class CollectionsInfoOverlayComponent implements OnInit, OnDestroy {
   }
 
   sort(column: string, order: string) {
-    if (order === 'asc')
-      this.showingCollection.sort((a, b) => (a[column] < b[column] ? -1 : 1));
-    else
-      this.showingCollection.sort((a, b) => (a[column] > b[column] ? -1 : 1));
+    const direction = order === 'asc' ? 1 : -1;
+    const isMissing = (value: any) => value == null || Number.isNaN(value);
+
+    this.showingCollection.sort((a, b) => {
+      const [valueA, valueB] = [a[column], b[column]];
+      // Objects without the value go last in both orders
+      if (isMissing(valueA) || isMissing(valueB)) {
+        return Number(isMissing(valueA)) - Number(isMissing(valueB));
+      }
+      if (valueA < valueB) return -direction;
+      return valueA > valueB ? direction : 0;
+    });
   }
 
   lookAtObject(uuid: string) {

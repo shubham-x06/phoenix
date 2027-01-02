@@ -232,6 +232,19 @@ describe('CollectionsInfoOverlayComponent', () => {
     ]);
   });
 
+  it('should sort objects with a missing value last in both orders', () => {
+    const sortedPt = (order: string) => {
+      component.showingCollection = [5, undefined, 1, NaN, 4, null, 2].map(
+        (pt) => ({ pt }),
+      );
+      component.sort('pt', order);
+      return component.showingCollection.map(({ pt }) => pt).slice(0, 4);
+    };
+
+    expect(sortedPt('asc')).toEqual([1, 2, 4, 5]);
+    expect(sortedPt('desc')).toEqual([5, 4, 2, 1]);
+  });
+
   it('should toggle invisibility', () => {
     component.hideInvisible = false;
 

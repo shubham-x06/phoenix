@@ -122,4 +122,26 @@ describe('session-format.validateSession', () => {
     s.cameraSamples = [{ t: 0, pos: [0, 0] as any, target: [0, 0, 0] }];
     expect(validateSession(s)).toBeNull();
   });
+
+  it('rejects event with t greater than duration', () => {
+    const s = validBase();
+    s.duration = 100;
+    s.events = [{ t: 120, name: 'x', payload: {} }];
+    expect(validateSession(s)).toBeNull();
+  });
+
+  it('rejects camera sample with t greater than duration', () => {
+    const s = validBase();
+    s.duration = 100;
+    s.cameraSamples = [{ t: 120, pos: [0, 0, 0], target: [0, 0, 0] }];
+    expect(validateSession(s)).toBeNull();
+  });
+
+  it('accepts event and camera sample with t equal to duration', () => {
+    const s = validBase();
+    s.duration = 100;
+    s.events = [{ t: 100, name: 'x', payload: {} }];
+    s.cameraSamples = [{ t: 100, pos: [0, 0, 0], target: [0, 0, 0] }];
+    expect(validateSession(s)).not.toBeNull();
+  });
 });

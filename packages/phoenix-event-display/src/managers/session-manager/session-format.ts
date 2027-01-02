@@ -101,7 +101,12 @@ export function validateSession(value: unknown): SessionV1 | null {
   let previousTime = 0;
   for (const ev of s.events) {
     if (!ev || typeof ev !== 'object') return null;
-    if (typeof ev.t !== 'number' || !isFinite(ev.t) || ev.t < previousTime)
+    if (
+      typeof ev.t !== 'number' ||
+      !isFinite(ev.t) ||
+      ev.t < previousTime ||
+      ev.t > s.duration
+    )
       return null;
     previousTime = ev.t;
     if (typeof ev.name !== 'string' || ev.name.length === 0) return null;
@@ -109,7 +114,12 @@ export function validateSession(value: unknown): SessionV1 | null {
   previousTime = 0;
   for (const cs of s.cameraSamples) {
     if (!cs || typeof cs !== 'object') return null;
-    if (typeof cs.t !== 'number' || !isFinite(cs.t) || cs.t < previousTime)
+    if (
+      typeof cs.t !== 'number' ||
+      !isFinite(cs.t) ||
+      cs.t < previousTime ||
+      cs.t > s.duration
+    )
       return null;
     previousTime = cs.t;
     if (!Array.isArray(cs.pos) || cs.pos.length !== 3) return null;

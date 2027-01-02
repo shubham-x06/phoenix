@@ -410,4 +410,29 @@ describe('Cut.includeValues', () => {
     expect(slider.min).toBe(0);
     expect(slider.max).toBe(856700);
   });
+
+  it('should not shrink defaults when including values inside the original domain after narrowing', () => {
+    const cut = new Cut('energy', 0, 100);
+    cut.minValue = 20;
+    cut.maxValue = 70;
+
+    cut.includeValues([10, 80]);
+    cut.reset();
+
+    expect(cut.minValue).toBe(0);
+    expect(cut.maxValue).toBe(100);
+  });
+
+  it('should still expand defaults beyond the original domain across multiple batches after narrowing', () => {
+    const cut = new Cut('energy', 0, 100);
+    cut.minValue = 20;
+    cut.maxValue = 70;
+
+    cut.includeValues([10, 80]);
+    cut.includeValues([-5, 120]);
+    cut.reset();
+
+    expect(cut.minValue).toBe(-5);
+    expect(cut.maxValue).toBe(120);
+  });
 });

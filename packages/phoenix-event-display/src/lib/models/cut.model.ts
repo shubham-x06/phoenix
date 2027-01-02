@@ -91,10 +91,14 @@ export class Cut {
       }
       if (value < this.minValue) {
         this.minValue = value;
+      }
+      if (value < this.defaultMinValue) {
         this.defaultMinValue = value;
       }
       if (value > this.maxValue) {
         this.maxValue = value;
+      }
+      if (value > this.defaultMaxValue) {
         this.defaultMaxValue = value;
       }
     }
